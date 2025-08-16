@@ -1,0 +1,453 @@
+<!-- ======= PART 1: HEAD + GLOBAL STYLES + HEADER + HERO ======= -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BrightUni — Learn Boldly</title>
+  <meta name="description" content="BrightUni — modern university site. Admissions, programs, research, campus life." />
+  <meta name="theme-color" content="#0B3D91" />
+  <!-- Open Graph -->
+  <meta property="og:title" content="BrightUni — Learn Boldly" />
+  <meta property="og:description" content="BrightUni — modern university site. Admissions, programs, research, campus life." />
+  <meta property="og:type" content="website" />
+  <!-- Inline favicon (SVG) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230B3D91'/%3E%3Cpath d='M20 36c4-8 24-8 28 0v6H20v-6z' fill='%23FFD400'/%3E%3Ccircle cx='32' cy='18' r='8' fill='%23FFD400'/%3E%3C/svg%3E" />
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== GLOBAL RESET & VARIABLES ===== */
+    *{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --primary:#0B3D91; /* deep blue */
+      --accent:#FFD400;  /* gold/yellow */
+      --muted:#f5f7fb;
+      --charcoal:#111111;
+      --white:#ffffff;
+      --radius:10px;
+      --maxw:1200px;
+      --glass: rgba(255,255,255,0.6);
+    }
+    html,body{height:100%}
+    body{
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      color:var(--charcoal);
+      background:linear-gradient(180deg,var(--muted),#ffffff);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* ===== SKIP LINK ===== */
+    .skip-link{
+      position:fixed;left:8px;top:8px;background:var(--primary);color:var(--white);
+      padding:8px 12px;border-radius:6px;z-index:9999;transform:translateY(-120%);
+      transition:transform 0.18s ease;
+    }
+    .skip-link:focus{transform:translateY(0);outline:3px solid var(--accent)}
+
+    /* ===== CONTAINER ===== */
+    .container{width:90%;max-width:var(--maxw);margin:0 auto;padding:0 12px}
+
+    /* ===== TOP ANNOUNCEMENT ===== */
+    .top-announcement{
+      background:linear-gradient(90deg,var(--accent),#ffbf00);
+      color:var(--primary); text-align:center; padding:8px 12px; font-weight:600;
+    }
+
+    /* ===== HEADER / NAV ===== */
+    header{
+      background:var(--white);
+      box-shadow:0 6px 18px rgba(11,61,145,0.06);
+      position:sticky;top:0;z-index:1000;
+      backdrop-filter: blur(6px);
+    }
+    .nav-bar{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand .logo{
+      width:48px;height:48px;border-radius:8px;background:var(--primary);display:flex;align-items:center;justify-content:center;color:var(--accent);font-weight:800;font-family:'Poppins',sans-serif;
+      box-shadow:0 6px 18px rgba(11,61,145,0.12);
+    }
+    .brand h1{font-size:1.1rem;color:var(--primary);letter-spacing:0.2px}
+    nav.nav-links{display:flex;gap:14px;align-items:center}
+    nav.nav-links a{padding:8px 10px;border-radius:8px;color:var(--primary);font-weight:600}
+    nav.nav-links a:hover{background:linear-gradient(90deg, rgba(11,61,145,0.06), rgba(255,212,0,0.06));}
+
+    /* CTA / Actions */
+    .nav-actions{display:flex;gap:10px;align-items:center}
+    .btn-primary{background:var(--accent);color:var(--primary);padding:9px 14px;border-radius:8px;font-weight:700}
+    .btn-outline{border:1px solid rgba(11,61,145,0.08);padding:8px 12px;border-radius:8px}
+
+    /* ===== HERO ===== */
+    .hero {
+      display:flex;align-items:center;gap:30px;padding:48px 0;
+      background:
+        linear-gradient(180deg, rgba(11,61,145,0.06), rgba(2,6,23,0.01));
+      border-bottom:1px solid rgba(11,61,145,0.04);
+    }
+    .hero-left{flex:1;min-width:320px}
+    .hero-right{flex:1;display:flex;align-items:center;justify-content:center;min-height:300px}
+    .hero h2{font-family:'Poppins',sans-serif;font-size:2rem;color:var(--primary);margin-bottom:10px}
+    .hero p{color:#374151;margin-bottom:18px}
+    .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+    .feature-list{display:flex;gap:16px;margin-top:18px;flex-wrap:wrap}
+    .feature{background:var(--white);padding:12px 14px;border-radius:10px;box-shadow:0 6px 20px rgba(11,61,145,0.04);min-width:160px}
+
+    /* hero media */
+    .media-card{width:100%;max-width:520px;height:320px;border-radius:12px;overflow:hidden;box-shadow:0 12px 30px rgba(11,61,145,0.08);border:1px solid rgba(11,61,145,0.03)}
+    .media-card video, .media-card img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* ===== SMALL DEVICES ===== */
+    @media (max-width:880px){
+      .hero{flex-direction:column;padding:28px 0}
+      nav.nav-links{display:none}
+    }
+
+    /* ===== UTILITIES ===== */
+    .muted{color:#6b7280}
+    .counter{font-weight:800;color:var(--primary);font-size:1.2rem}
+  </style>
+</head>
+<body>
+  <!-- Skip to content for accessibility -->
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- Top announcement -->
+  <div class="top-announcement">
+    Admissions Open — Apply for Fall 2025 • Early-bird scholarships available
+  </div>
+
+  <!-- Header / Nav -->
+  <header>
+    <div class="container nav-bar">
+      <div class="brand">
+        <div class="logo">BU</div>
+        <div>
+          <h1>BrightUni</h1>
+          <div class="muted" style="font-size:0.85rem">Shop Bright. Learn Better.</div>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#home">Home</a>
+        <a href="#programs">Programs</a>
+        <a href="#admissions">Admissions</a>
+        <a href="#research">Research</a>
+        <a href="#news">News</a>
+        <a href="#help">Help Center</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#account" class="btn-outline">Sign in</a>
+        <a href="#apply" class="btn-primary">Apply Now</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main id="main" class="container">
+    <section class="hero" id="homeHero">
+      <div class="hero-left">
+        <h2>BrightUni — Learn Boldly, Lead Brightly</h2>
+        <p>World-class degrees, hands-on learning, and a vibrant campus community. Explore undergraduate, graduate, and professional programs crafted for the future.</p>
+
+        <div class="hero-ctas">
+          <a href="#programs" class="btn-primary">Browse Programs</a>
+          <a href="#admissions" class="btn-outline">Admissions Info</a>
+        </div>
+
+        <div class="feature-list" aria-hidden="false">
+          <div class="feature">
+            <div class="counter" id="studentsCounter">600+</div>
+            <div class="muted">Active Students</div>
+          </div>
+          <div class="feature">
+            <div class="counter" id="researchCounter">120</div>
+            <div class="muted">Active Research Projects</div>
+          </div>
+          <div class="feature">
+            <div class="counter" id="alumniCounter">10k+</div>
+            <div class="muted">Alumni Network</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="media-card" aria-hidden="false">
+          <!-- Video placeholder: use local file when offline, fallback to image -->
+          <video controls preload="metadata" poster="images/campus-poster.jpg" style="background:#eee">
+            <source src="videos/campus-tour.mp4" type="video/mp4">
+            <!-- Fallback image -->
+            <img src="images/campus-fallback.jpg" alt="Campus life">
+          </video>
+        </div>
+      </div>
+    </section>
+    <!-- ===== About Section ===== -->
+    <section class="about" id="about">
+        <h2>About Our University</h2>
+        <p>
+            Welcome to <strong>Global Future University</strong>, a place where innovation meets tradition. 
+            We nurture leaders, thinkers, and professionals equipped for the global stage.
+        </p>
+
+        <div class="about-cards">
+            <div class="card">
+                <img src="https://via.placeholder.com/400x250" alt="Campus Life">
+                <h3>Vibrant Campus Life</h3>
+                <p>Engage in cultural events, sports, and student clubs that shape lifelong memories.</p>
+            </div>
+            <div class="card">
+                <img src="https://via.placeholder.com/400x250" alt="Research Labs">
+                <h3>Modern Research Labs</h3>
+                <p>Hands-on experience in state-of-the-art laboratories and research centers.</p>
+            </div>
+            <div class="card">
+                <img src="https://via.placeholder.com/400x250" alt="Library">
+                <h3>World-Class Library</h3>
+                <p>Access millions of books, journals, and digital resources for academic growth.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Programs Section ===== -->
+    <section class="programs" id="programs">
+        <h2>Our Programs</h2>
+        <div class="program-grid">
+            <div class="program">
+                <h3>Bachelor of Science</h3>
+                <p>Focus on Computer Science, Engineering, and Life Sciences to build future innovators.</p>
+            </div>
+            <div class="program">
+                <h3>Bachelor of Arts</h3>
+                <p>Explore studies in Humanities, Languages, and Social Sciences for a balanced perspective.</p>
+            </div>
+            <div class="program">
+                <h3>Master’s Programs</h3>
+                <p>Advanced learning with research opportunities and global exposure.</p>
+            </div>
+            <div class="program">
+                <h3>Doctoral Studies</h3>
+                <p>Innovative research opportunities with guidance from world-class faculty.</p>
+            </div>
+        </div>
+    </section>
+    <!-- ===== Admissions Section ===== -->
+    <section class="admissions" id="admissions">
+        <h2>Admissions</h2>
+        <p>
+            Join a diverse community of learners. Our admissions process is designed to be transparent, 
+            accessible, and supportive for students from around the world.
+        </p>
+
+        <div class="admissions-steps">
+            <div class="step">
+                <h3>1. Apply Online</h3>
+                <p>Submit your application form through our secure online portal.</p>
+            </div>
+            <div class="step">
+                <h3>2. Submit Documents</h3>
+                <p>Provide transcripts, recommendation letters, and personal statement.</p>
+            </div>
+            <div class="step">
+                <h3>3. Entrance Exam / Interview</h3>
+                <p>Depending on the program, you may be required to sit an exam or attend an interview.</p>
+            </div>
+            <div class="step">
+                <h3>4. Get Admitted</h3>
+                <p>Receive your admission letter and prepare for an exciting journey with us!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Campus Tour (Video) Section ===== -->
+    <section class="campus-tour" id="campus-tour">
+        <h2>Campus Tour</h2>
+        <p>Take a virtual look at our vibrant campus facilities, student spaces, and academic centers.</p>
+        <div class="video-container">
+            <iframe width="100%" height="450" 
+                src="https://www.youtube.com/embed/ysz5S6PUM-U" 
+                title="Campus Tour Video"
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </div>
+    </section>
+    <!-- ===== Faculty Section ===== -->
+    <section class="faculty" id="faculty">
+        <h2>Our Faculty</h2>
+        <p>
+            Our esteemed faculty members are leaders in their fields, blending academic excellence 
+            with real-world experience to inspire students.
+        </p>
+
+        <div class="faculty-grid">
+            <div class="faculty-card">
+                <img src="images/faculty1.jpg" alt="Professor 1">
+                <h3>Dr. Jane Williams</h3>
+                <p>Dean of Engineering</p>
+            </div>
+            <div class="faculty-card">
+                <img src="images/faculty2.jpg" alt="Professor 2">
+                <h3>Prof. Mark Johnson</h3>
+                <p>Head of Computer Science</p>
+            </div>
+            <div class="faculty-card">
+                <img src="images/faculty3.jpg" alt="Professor 3">
+                <h3>Dr. Emily Carter</h3>
+                <p>Professor of Business</p>
+            </div>
+            <div class="faculty-card">
+                <img src="images/faculty4.jpg" alt="Professor 4">
+                <h3>Dr. Robert Smith</h3>
+                <p>Director of Research</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Research Section ===== -->
+    <section class="research" id="research">
+        <h2>Research & Innovation</h2>
+        <p>
+            Our university is committed to pioneering research that addresses global challenges. 
+            From technology and health sciences to social impact studies, our labs and research centers 
+            drive innovation for the future.
+        </p>
+
+        <div class="research-highlights">
+            <div class="highlight">
+                <h3>AI & Machine Learning</h3>
+                <p>Cutting-edge projects exploring artificial intelligence for real-world applications.</p>
+            </div>
+            <div class="highlight">
+                <h3>Climate & Sustainability</h3>
+                <p>Researching solutions for renewable energy and environmental conservation.</p>
+            </div>
+            <div class="highlight">
+                <h3>Health & Biotechnology</h3>
+                <p>Advancing medicine and healthcare through interdisciplinary collaborations.</p>
+            </div>
+        </div>
+    </section>
+    <!-- ===== Student Life Section ===== -->
+    <section class="student-life" id="studentlife">
+        <h2>Student Life</h2>
+        <p>
+            Life at our university goes beyond classrooms. We offer a vibrant campus experience 
+            with clubs, sports, arts, and cultural activities that help students grow holistically.
+        </p>
+
+        <div class="life-grid">
+            <div class="life-card">
+                <img src="images/life1.jpg" alt="Campus Life">
+                <h3>Campus Clubs</h3>
+                <p>Join technology, arts, business, and cultural clubs that fuel your passion.</p>
+            </div>
+            <div class="life-card">
+                <img src="images/life2.jpg" alt="Sports Activities">
+                <h3>Sports & Fitness</h3>
+                <p>Stay active with professional sports teams, gyms, and recreational facilities.</p>
+            </div>
+            <div class="life-card">
+                <img src="images/life3.jpg" alt="Cultural Fest">
+                <h3>Arts & Culture</h3>
+                <p>Experience theater, music, and cultural fests that celebrate diversity.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Events Section ===== -->
+    <section class="events" id="events">
+        <h2>Upcoming Events</h2>
+        <p>Stay updated with the latest happenings on campus.</p>
+
+        <div class="event-list">
+            <div class="event-card">
+                <h3>Tech Fest 2025</h3>
+                <p><strong>Date:</strong> September 10, 2025</p>
+                <p><strong>Location:</strong> Main Auditorium</p>
+                <p>Explore innovation and creativity with student-led projects and keynote speakers.</p>
+            </div>
+            <div class="event-card">
+                <h3>Annual Sports Meet</h3>
+                <p><strong>Date:</strong> October 2, 2025</p>
+                <p><strong>Location:</strong> University Stadium</p>
+                <p>Join us for a celebration of talent, energy, and sportsmanship.</p>
+            </div>
+            <div class="event-card">
+                <h3>Cultural Fest</h3>
+                <p><strong>Date:</strong> November 15, 2025</p>
+                <p><strong>Location:</strong> Cultural Hall</p>
+                <p>A showcase of global traditions, performances, and creativity.</p>
+            </div>
+        </div>
+    </section>
+    <!-- ===== Admissions Section ===== -->
+    <section class="admissions" id="admissions">
+        <h2>Admissions</h2>
+        <p>Begin your journey with us. Explore programs, requirements, and application steps below.</p>
+
+        <div class="admissions-steps">
+            <div class="step">
+                <span>1</span>
+                <h3>Choose Program</h3>
+                <p>Select your preferred undergraduate or postgraduate course.</p>
+            </div>
+            <div class="step">
+                <span>2</span>
+                <h3>Apply Online</h3>
+                <p>Fill out our online application form and upload required documents.</p>
+            </div>
+            <div class="step">
+                <span>3</span>
+                <h3>Get Admission</h3>
+                <p>Receive your admission letter and begin your academic journey.</p>
+            </div>
+        </div>
+
+        <a href="#contact" class="apply-btn">Apply Now</a>
+    </section>
+
+    <!-- ===== Contact Section ===== -->
+    <section class="contact" id="contact">
+        <h2>Contact Us</h2>
+        <p>Have questions? Reach out to our admissions office or support team.</p>
+
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3>Address</h3>
+                <p>123 Education Avenue,<br> Knowledge City, 00000</p>
+
+                <h3>Email</h3>
+                <p>info@university.com</p>
+
+                <h3>Phone</h3>
+                <p>+123 456 7890</p>
+            </div>
+
+            <form class="contact-form">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea placeholder="Your Message" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ===== Footer ===== -->
+    <footer>
+        <p>&copy; 2025 Future Academy. All Rights Reserved.</p>
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#programs">Programs</a>
+            <a href="#studentlife">Student Life</a>
+            <a href="#admissions">Admissions</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </footer>
+</body>
+</html>
